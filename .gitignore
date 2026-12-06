@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/*.csv
+data/*.zip
+models/*.joblib
+models/*.json
+.DS_Store

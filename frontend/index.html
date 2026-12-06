@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detektor Pesan: Ham, Spam & Phishing</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Detektor Pesan ML</h1>
+        <p class="subtitle">Klasifikasi otomatis pesan chat & email menjadi <strong>Ham</strong>, <strong>Spam</strong>, atau <strong>Phishing</strong></p>
+      </div>
+      <div id="model-status-badge" class="status-badge status-loading">Memeriksa model...</div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="single">Analisis Tunggal</button>
+      <button class="tab" data-tab="batch">Uji Batch (Banyak Pesan)</button>
+      <button class="tab" data-tab="metrics">Performa Model</button>
+    </nav>
+
+    <!-- Tab 1: Single Analysis -->
+    <section id="tab-single" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Masukkan Teks Pesan atau Email</h2>
+          <div class="sample-buttons">
+            <button type="button" class="btn-chip" data-sample="ham">Contoh Ham</button>
+            <button type="button" class="btn-chip" data-sample="spam">Contoh Spam</button>
+            <button type="button" class="btn-chip" data-sample="phishing">Contoh Phishing</button>
+          </div>
+        </div>
+
+        <textarea id="message-input" rows="6" placeholder="Tempel isi chat atau email di sini untuk dianalisis..."></textarea>
+
+        <div class="actions">
+          <button id="analyze-btn" class="btn-primary">Analisis Pesan</button>
+          <button id="clear-btn" class="btn-secondary">Bersihkan</button>
+        </div>
+      </div>
+
+      <div id="result-card" class="card hidden">
+        <div class="result-top">
+          <div>
+            <span class="label-caption">Hasil Klasifikasi</span>
+            <div class="result-title-row">
+              <span id="result-badge" class="class-badge">-</span>
+              <span id="result-confidence" class="confidence-text">-</span>
+            </div>
+            <p id="result-description" class="result-desc"></p>
+          </div>
+        </div>
+
+        <div class="prob-section">
+          <h3>Distribusi Probabilitas</h3>
+          <div class="prob-bars" id="prob-bars"></div>
+        </div>
+
+        <div class="indicators-section">
+          <h3>Indikator Terdeteksi</h3>
+          <ul id="indicators-list" class="indicators-list"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Riwayat Analisis Terakhir</h2>
+          <button id="clear-history-btn" class="btn-text">Hapus Riwayat</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <p class="muted">Belum ada riwayat analisis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Batch Analysis -->
+    <section id="tab-batch" class="tab-panel">
+      <div class="card">
+        <h2>Uji Banyak Pesan Sekaligus</h2>
+        <p class="muted">Masukkan satu pesan per baris (maksimal 100 baris).</p>
+        <textarea id="batch-input" rows="8" placeholder="Baris 1: Hai, rapat dimajukan ke jam 2 siang ya.&#10;Baris 2: SELAMAT! Anda menang hadiah 10 juta, klik http://klaim-sekarang.xyz&#10;Baris 3: Urgent: Your bank account is suspended, verify password at http://192.168.1.10/login"></textarea>
+        <div class="actions">
+          <button id="batch-btn" class="btn-primary">Analisis Semua Baris</button>
+        </div>
+      </div>
+
+      <div id="batch-result-card" class="card hidden">
+        <h3>Hasil Analisis Batch</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Cuplikan Pesan</th>
+                <th>Kategori</th>
+                <th>Keyakinan</th>
+              </tr>
+            </thead>
+            <tbody id="batch-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Model Metrics -->
+    <section id="tab-metrics" class="tab-panel">
+      <div class="card">
+        <h2>Informasi & Evaluasi Model</h2>
+        <div id="metrics-content">
+          <p class="muted">Memuat informasi model dari backend Python...</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
