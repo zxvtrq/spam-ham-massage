@@ -51,9 +51,17 @@ LABEL_COL_CANDIDATES = [
 
 # Pemetaan fleksibel untuk berbagai variasi label Bahasa Indonesia & Inggris
 STRING_LABEL_MAPPING: Dict[str, int] = {
+    # Label Ham (Aman)
     "0": 0, "ham": 0, "normal": 0, "aman": 0, "legitimate": 0, "non-spam": 0, "bukan spam": 0,
+    "forum": 0, "social_media": 0, "updates": 0, 
+    
+    # Label Phishing (Penipuan)
     "1": 1, "phish": 1, "phishing": 1, "smishing": 1, "penipuan": 1, "fraud": 1, "scam": 1,
+    "verify_code": 1, 
+    
+    # Label Spam (Promo/Iklan)
     "2": 2, "spam": 2, "promo": 2, "promosi": 2, "iklan": 2,
+    "promotions": 2, 
 }
 
 
